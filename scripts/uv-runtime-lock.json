@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "apex_uv_runtime_lock_v1",
+  "version": "0.12.3",
+  "targets": {
+    "win32-x64": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.12.3/uv-x86_64-pc-windows-msvc.zip",
+      "sha256": "b23350c79e8ad0192b8124af13a0f17e8d4e4549524785e1aef389ae5a06990e",
+      "maxArchiveBytes": 41943040,
+      "files": {
+        "uv.exe": {
+          "sha256": "68a22cbab1674647bcda32120b214e6480f875414e3333f49f87ae99b4b0e0fa",
+          "bytes": 48024064
+        },
+        "uvx.exe": {
+          "sha256": "64ff99ae93be556b5bf1202ff827c3cd56efa1f9ed317220007d0d87e8a55caf",
+          "bytes": 329216
+        }
+      }
+    }
+  }
+}

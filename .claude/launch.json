@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mobile-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "mobile:preview"],
+      "port": 9412
+    },
+    {
+      "name": "portal-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-loopback-static.mjs", "8899", "mobile-portal/web"],
+      "port": 8899
+    },
+    {
+      "name": "repo-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-loopback-static.mjs", "8898", "release/public-preview"],
+      "port": 8898
+    }
+  ]
+}

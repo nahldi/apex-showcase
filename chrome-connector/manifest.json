@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Apex Connector",
+  "version": "1.0.0",
+  "description": "One-click sync of your logged-in sessions from Chrome into the Apex browser.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsEO2GN4BeaMhNkl1fIZ3MLMjEHlHJMw1n3oeidUxG0X8trxKISm7N2fXUZZwXrNoey1A4p66CE2Y4NpRHxJVwqZ3p4FdBZ8kPVff04Np3IwI7tBWA5fBj1XL2FEhqS8j8QHizpoOWpt6i/neybaf/xuQPqRMAuoYyfwU5D3B4r9HpmRJk64Ypl7uY3dRxhWBXKE9paP6u18GJoycqQ8CWTD38GYlrgBlEydfYiWSC9q2/bLBl408CtjrRJxIdCn2YTfFpuC5GjCj/5cV6UNSvM4kfQYttl/4WtVda2juBPh3PPfMKqpat8+cEzlXLWBMj4xkKW0IEjdPBWDH975adQIDAQAB",
+  "permissions": ["cookies", "nativeMessaging"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": { "default_popup": "popup.html", "default_title": "Sync logins to Apex" },
+  "icons": { "128": "icon.png" }
+}

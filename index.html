@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.anthropic.com https://console.anthropic.com https://api.claude.ai https://claude.ai https://*.claude.ai https://*.anthropic.com https://html.duckduckgo.com ws: wss: http://127.0.0.1:* http://localhost:*; media-src 'self' blob: data:; object-src 'none'; frame-src 'self' https:; worker-src 'self' blob:"
+    />
+    <title>Apex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a
+      href="#root"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-accent focus:text-bg-base focus:px-3 focus:py-1 focus:rounded focus:font-semibold"
+    >Skip to main content</a>
+    <div id="root" tabindex="-1"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Claude Apex monochrome mark</title>
+  <desc id="desc">A transparent single-color radial spark with an apex point and a negative-space plus.</desc>
+  <defs>
+    <path id="apex-top" d="M256 38 L293 204 L256 251 L219 204 Z"/>
+    <path id="apex-cardinal" d="M256 61 L287 210 L256 251 L225 210 Z"/>
+    <path id="apex-diagonal" d="M256 77 L282 209 L256 246 L230 209 Z"/>
+    <mask id="plus-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M244 203 H268 L274 209 V244 H309 L315 250 V262 L309 268 H274 V303 L268 309 H244 L238 303 V268 H203 L197 262 V250 L203 244 H238 V209 Z" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#plus-cutout)" fill="#f5f1ea">
+    <use href="#apex-top"/>
+    <use href="#apex-cardinal" transform="rotate(90 256 256)"/>
+    <use href="#apex-cardinal" transform="rotate(180 256 256)"/>
+    <use href="#apex-cardinal" transform="rotate(270 256 256)"/>
+    <use href="#apex-diagonal" transform="rotate(45 256 256)"/>
+    <use href="#apex-diagonal" transform="rotate(135 256 256)"/>
+    <use href="#apex-diagonal" transform="rotate(225 256 256)"/>
+    <use href="#apex-diagonal" transform="rotate(315 256 256)"/>
+    <path d="M256 151 L319 177 L361 237 L335 319 L256 361 L177 335 L151 256 L177 177 Z"/>
+  </g>
+</svg>

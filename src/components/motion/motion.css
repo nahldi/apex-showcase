@@ -1,0 +1,192 @@
+:root {
+  --liquid-glass-static-duration: 120ms;
+}
+
+.liquid-glass-status {
+  --liquid-glass-tone: var(--accent);
+  --liquid-glass-success: var(--success);
+  --liquid-glass-warning: var(--warn);
+  --liquid-glass-info: var(--info);
+  --liquid-glass-danger: var(--danger);
+  --liquid-glass-muted: var(--text-tertiary);
+  --liquid-glass-surface: var(--bg-elevated);
+  --liquid-glass-depth: var(--bg-base);
+  --liquid-glass-highlight: var(--text-primary);
+  --liquid-glass-speed: 5.8s;
+  --liquid-glass-energy: 0.72;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+  border: 1px solid color-mix(in srgb, var(--liquid-glass-tone) 38%, var(--border));
+  border-radius: 46% 54% 51% 49% / 52% 47% 53% 48%;
+  background:
+    radial-gradient(ellipse at 28% 18%, color-mix(in srgb, var(--liquid-glass-highlight) 36%, transparent) 0 7%, transparent 30%),
+    radial-gradient(ellipse at 78% 80%, color-mix(in srgb, var(--liquid-glass-tone) 24%, transparent) 0 8%, transparent 56%),
+    linear-gradient(
+      137deg,
+      color-mix(in srgb, var(--liquid-glass-tone) 22%, transparent),
+      color-mix(in srgb, var(--liquid-glass-highlight) 7%, var(--liquid-glass-surface)) 48%,
+      color-mix(in srgb, var(--liquid-glass-tone) 13%, var(--liquid-glass-depth))
+    );
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, var(--liquid-glass-highlight) 26%, transparent),
+    inset -1px -1px 0 color-mix(in srgb, var(--liquid-glass-depth) 32%, transparent),
+    inset 4px 5px 12px color-mix(in srgb, var(--liquid-glass-tone) 11%, transparent),
+    0 5px 14px color-mix(in srgb, var(--liquid-glass-depth) 24%, transparent),
+    0 0 12px color-mix(in srgb, var(--liquid-glass-tone) 9%, transparent);
+  opacity: var(--liquid-glass-energy);
+  vertical-align: middle;
+}
+
+.liquid-glass-status-compact {
+  width: 20px;
+  height: 20px;
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, var(--liquid-glass-highlight) 24%, transparent),
+    inset -1px -1px 0 color-mix(in srgb, var(--liquid-glass-depth) 28%, transparent),
+    inset 3px 3px 7px color-mix(in srgb, var(--liquid-glass-tone) 10%, transparent);
+}
+
+.liquid-glass-status::before {
+  content: '';
+  position: absolute;
+  inset: -34%;
+  border-radius: 58% 42% 46% 54% / 43% 57% 41% 59%;
+  background:
+    radial-gradient(ellipse at 30% 38%, color-mix(in srgb, var(--liquid-glass-highlight) 48%, transparent) 0 6%, transparent 25%),
+    radial-gradient(ellipse at 69% 61%, color-mix(in srgb, var(--liquid-glass-tone) 28%, transparent) 0 14%, transparent 48%),
+    linear-gradient(
+      118deg,
+      transparent 34%,
+      color-mix(in srgb, var(--liquid-glass-highlight) 18%, transparent) 47%,
+      color-mix(in srgb, var(--liquid-glass-tone) 16%, transparent) 60%,
+      transparent 72%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.58;
+  transform: translate3d(-16%, 9%, 0) rotate(-12deg) scale(0.9);
+  transform-origin: center;
+  animation: none;
+  will-change: auto;
+}
+
+.liquid-glass-status[data-motion-phase="idle"] {
+  --liquid-glass-energy: 0.42;
+}
+.liquid-glass-status[data-motion-phase="queued"] {
+  --liquid-glass-speed: 7.2s;
+  --liquid-glass-energy: 0.58;
+}
+.liquid-glass-status[data-motion-phase="thinking"] {
+  --liquid-glass-speed: 5.8s;
+  --liquid-glass-energy: 0.78;
+}
+.liquid-glass-status[data-motion-phase="tool"],
+.liquid-glass-status[data-motion-phase="browser"] {
+  --liquid-glass-speed: 3.4s;
+  --liquid-glass-energy: 0.94;
+}
+.liquid-glass-status[data-motion-phase="streaming"] {
+  --liquid-glass-tone: var(--liquid-glass-success);
+  --liquid-glass-speed: 4.4s;
+  --liquid-glass-energy: 0.88;
+}
+.liquid-glass-status[data-motion-phase="compaction"] {
+  --liquid-glass-tone: var(--liquid-glass-warning);
+  --liquid-glass-speed: 6.6s;
+  --liquid-glass-energy: 0.76;
+}
+.liquid-glass-status[data-motion-phase="steered"] {
+  --liquid-glass-tone: var(--liquid-glass-info);
+  --liquid-glass-speed: 4.8s;
+  --liquid-glass-energy: 0.84;
+}
+.liquid-glass-status[data-motion-phase="done"] {
+  --liquid-glass-tone: var(--liquid-glass-success);
+  --liquid-glass-energy: 0.62;
+}
+.liquid-glass-status[data-motion-phase="error"] {
+  --liquid-glass-tone: var(--liquid-glass-danger);
+  --liquid-glass-energy: 0.82;
+}
+.liquid-glass-status[data-motion-phase="stopped"] {
+  --liquid-glass-tone: var(--liquid-glass-muted);
+  --liquid-glass-energy: 0.48;
+}
+
+.liquid-glass-status:is(
+  [data-motion-phase="queued"],
+  [data-motion-phase="thinking"],
+  [data-motion-phase="tool"],
+  [data-motion-phase="browser"],
+  [data-motion-phase="streaming"],
+  [data-motion-phase="compaction"],
+  [data-motion-phase="steered"]
+):not([data-motion-static="true"])::before {
+  animation: liquid-glass-refraction var(--liquid-glass-speed) var(--ease-out) infinite alternate;
+  will-change: transform, opacity;
+}
+
+.liquid-glass-status[data-motion-phase="idle"]::before,
+.liquid-glass-status[data-motion-phase="done"]::before,
+.liquid-glass-status[data-motion-phase="error"]::before,
+.liquid-glass-status[data-motion-phase="stopped"]::before,
+.liquid-glass-status[data-motion-static="true"]::before {
+  animation: none;
+  opacity: 0.52;
+  transform: translate3d(6%, -3%, 0) rotate(10deg) scale(1.01);
+  will-change: auto;
+}
+
+.liquid-glass-status[data-motion-paused="true"]::before {
+  animation-play-state: paused !important;
+  will-change: auto;
+}
+
+@keyframes liquid-glass-refraction {
+  from {
+    transform: translate3d(-16%, 9%, 0) rotate(-12deg) scale(0.9);
+    opacity: 0.38;
+  }
+  to {
+    transform: translate3d(18%, -11%, 0) rotate(17deg) scale(1.1);
+    opacity: 0.76;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-status::before {
+    animation: none !important;
+    transition-duration: var(--liquid-glass-static-duration) !important;
+    transform: translate3d(6%, -3%, 0) rotate(10deg) scale(1.01);
+    opacity: 0.56;
+    will-change: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass-status {
+    background: color-mix(in srgb, var(--liquid-glass-tone) 16%, var(--liquid-glass-surface));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--liquid-glass-highlight) 14%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .liquid-glass-status {
+    forced-color-adjust: auto;
+    border: 2px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  .liquid-glass-status::before {
+    display: none;
+    will-change: auto;
+  }
+}

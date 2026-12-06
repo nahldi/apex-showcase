@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Claude Apex app icon</title>
+  <desc id="desc">A warm terracotta radial spark with an apex point and a negative-space plus on a dark rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile-gradient" x1="72" y1="32" x2="440" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#191410"/>
+      <stop offset="0.54" stop-color="#100f0d"/>
+      <stop offset="1" stop-color="#090807"/>
+    </linearGradient>
+    <linearGradient id="mark-gradient" x1="144" y1="88" x2="376" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e0a080"/>
+      <stop offset="0.44" stop-color="#cc785c"/>
+      <stop offset="1" stop-color="#a85c44"/>
+    </linearGradient>
+    <path id="apex-top" d="M256 38 L293 204 L256 251 L219 204 Z"/>
+    <path id="apex-cardinal" d="M256 61 L287 210 L256 251 L225 210 Z"/>
+    <path id="apex-diagonal" d="M256 77 L282 209 L256 246 L230 209 Z"/>
+    <mask id="plus-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M244 203 H268 L274 209 V244 H309 L315 250 V262 L309 268 H274 V303 L268 309 H244 L238 303 V268 H203 L197 262 V250 L203 244 H238 V209 Z" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tile-gradient)"/>
+  <rect x="18" y="18" width="476" height="476" rx="110" fill="none" stroke="#2a211b" stroke-width="2" opacity="0.75"/>
+  <path d="M256 32 L284 178 L414 98 L334 228 L480 256 L334 284 L414 414 L284 334 L256 480 L228 334 L98 414 L178 284 L32 256 L178 228 L98 98 L228 178 Z" fill="#cc785c" opacity="0.045"/>
+
+  <g mask="url(#plus-cutout)">
+    <use href="#apex-top" fill="url(#mark-gradient)"/>
+    <use href="#apex-cardinal" transform="rotate(90 256 256)" fill="url(#mark-gradient)"/>
+    <use href="#apex-cardinal" transform="rotate(180 256 256)" fill="url(#mark-gradient)"/>
+    <use href="#apex-cardinal" transform="rotate(270 256 256)" fill="url(#mark-gradient)"/>
+    <use href="#apex-diagonal" transform="rotate(45 256 256)" fill="url(#mark-gradient)"/>
+    <use href="#apex-diagonal" transform="rotate(135 256 256)" fill="url(#mark-gradient)"/>
+    <use href="#apex-diagonal" transform="rotate(225 256 256)" fill="url(#mark-gradient)"/>
+    <use href="#apex-diagonal" transform="rotate(315 256 256)" fill="url(#mark-gradient)"/>
+    <path d="M256 151 L319 177 L361 237 L335 319 L256 361 L177 335 L151 256 L177 177 Z" fill="url(#mark-gradient)"/>
+    <path d="M256 151 L319 177 L274 238 L238 238 L177 177 Z" fill="#e0a080" opacity="0.26"/>
+    <path d="M319 177 L361 237 L274 274 L274 238 Z" fill="#a85c44" opacity="0.32"/>
+    <path d="M361 237 L335 319 L274 274 Z" fill="#a85c44" opacity="0.4"/>
+    <path d="M256 361 L335 319 L274 274 L238 274 L177 335 Z" fill="#a85c44" opacity="0.22"/>
+    <path d="M151 256 L177 177 L238 238 L238 274 Z" fill="#e0a080" opacity="0.13"/>
+  </g>
+</svg>

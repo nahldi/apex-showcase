@@ -1,0 +1,42 @@
+                                                                               
+                                                                                 
+                                                                                 
+                                                                                
+                                                                                    
+                                                                                 
+                                                    
+
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://YOUR-PROJECT.supabase.co wss://relay.example.com; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/bootstrap.js
+  Cache-Control: no-cache
+
+/app.js
+  Cache-Control: no-cache
+/styles.css
+  Cache-Control: no-cache
+/config.js
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json
+/
+  Cache-Control: no-cache
+/icon-*.png
+  Cache-Control: public, max-age=604800, immutable
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, immutable
+/splash-*.png
+  Cache-Control: public, max-age=604800, immutable

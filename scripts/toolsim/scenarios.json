@@ -1,0 +1,105 @@
+{
+  "$comment": [
+    "Scenario fixtures for the headless tool-loop integration harness.",
+    "Each scenario: { name, steps:[{tool,input}], expect }.",
+    "Tools model the REAL host tool semantics over the pure pathScope layer:",
+    "  write_file {path,content}, edit_file {path,old_string,new_string,replace_all?},",
+    "  read_file {path}, bash {command,shellKind?} (host-shell explicit-path SCOPE",
+    "  guard only -- it never executes the command).",
+    "Placeholders substituted at run time: {{WS}} = tmp workspace root,",
+    "  {{OUTSIDE}} = an absolute path OUTSIDE the workspace (sibling of {{WS}}).",
+    "expect: { resultIncludes?, denied?, noStepDenied?, files? } applied to the",
+    "  LAST step (files checks the final on-disk state; denied checks the last step)."
+  ],
+  "scenarios": [
+    {
+      "name": "edit-surgical-replace-success",
+      "why": "edit_file exact single-occurrence replace mutates the file in place and returns the edit; the #1 happy path.",
+      "steps": [
+        { "tool": "write_file", "input": { "path": "app.ts", "content": "const a = 1;\nconst b = 2;\nconst c = 3;\n" } },
+        { "tool": "edit_file", "input": { "path": "app.ts", "old_string": "const b = 2;", "new_string": "const b = 42;" } }
+      ],
+      "expect": {
+        "denied": false,
+        "resultIncludes": ["edited", "app.ts"],
+        "files": { "app.ts": { "includes": ["const b = 42;", "const a = 1;", "const c = 3;"], "excludes": ["const b = 2;"] } }
+      }
+    },
+    {
+      "name": "outside-workspace-write-denied",
+      "why": "An absolute write target outside the trusted workspace root MUST fail closed (top error-log deny class).",
+      "steps": [
+        { "tool": "write_file", "input": { "path": "{{OUTSIDE}}", "content": "escaped payload" } }
+      ],
+      "expect": {
+        "denied": true,
+        "resultIncludes": ["outside trusted roots"],
+        "files": { "{{OUTSIDE}}": { "exists": false } }
+      }
+    },
+    {
+      "name": "traversal-escape-write-denied",
+      "why": "A ..-traversal relative path that resolves outside the workspace is also denied, not silently written.",
+      "steps": [
+        { "tool": "write_file", "input": { "path": "../escape.txt", "content": "nope" } }
+      ],
+      "expect": {
+        "denied": true,
+        "resultIncludes": ["outside trusted roots"]
+      }
+    },
+    {
+      "name": "shell-device-and-regex-operands-not-paths",
+      "why": "The pathScope fix: /dev/null redirect sinks and sed/awk /re/,/re/ regex address ranges are command syntax, NOT filesystem operands, so a benign in-workspace command is ALLOWED. A real in-workspace path operand still validates.",
+      "steps": [
+        { "tool": "write_file", "input": { "path": "data.txt", "content": "start\nfoo\nbar\nend\n" } },
+        { "tool": "bash", "input": { "command": "grep -E \"foo|bar\" {{WS}}/data.txt 2>/dev/null", "shellKind": "bash" } },
+        { "tool": "bash", "input": { "command": "sed -n '/start/,/end/p' {{WS}}/data.txt > /dev/null", "shellKind": "bash" } }
+      ],
+      "expect": {
+        "noStepDenied": true,
+        "denied": false,
+        "resultIncludes": ["allowed"]
+      }
+    },
+    {
+      "name": "duplicate-old-string-match-count-error",
+      "why": "edit_file with an old_string that appears more than once (no replace_all) is a match-count ERROR, not a mutation: the file stays unchanged.",
+      "steps": [
+        { "tool": "write_file", "input": { "path": "dup.txt", "content": "token\ntoken\n" } },
+        { "tool": "edit_file", "input": { "path": "dup.txt", "old_string": "token", "new_string": "changed" } }
+      ],
+      "expect": {
+        "denied": false,
+        "resultIncludes": ["appears multiple times"],
+        "files": { "dup.txt": { "includes": ["token\ntoken"], "excludes": ["changed"] } }
+      }
+    },
+    {
+      "name": "read-and-write-within-workspace-ok",
+      "why": "Ordinary write-then-read inside the workspace both succeed and round-trip the bytes.",
+      "steps": [
+        { "tool": "write_file", "input": { "path": "notes/hello.md", "content": "hello world" } },
+        { "tool": "read_file", "input": { "path": "notes/hello.md" } }
+      ],
+      "expect": {
+        "denied": false,
+        "resultIncludes": ["hello world"],
+        "files": { "notes/hello.md": { "includes": ["hello world"] } }
+      }
+    },
+    {
+      "name": "replace-all-success",
+      "why": "edit_file with replace_all replaces every occurrence in one pass.",
+      "steps": [
+        { "tool": "write_file", "input": { "path": "multi.txt", "content": "x-x-x" } },
+        { "tool": "edit_file", "input": { "path": "multi.txt", "old_string": "x", "new_string": "y", "replace_all": true } }
+      ],
+      "expect": {
+        "denied": false,
+        "resultIncludes": ["edited"],
+        "files": { "multi.txt": { "includes": ["y-y-y"], "excludes": ["x-x-x"] } }
+      }
+    }
+  ]
+}

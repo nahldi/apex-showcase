@@ -1,0 +1,6 @@
+{
+  "_comment": "Independent root for aggregate count and execution policy. Raise the floor deliberately when guards grow. Change the policy digest only with a reviewed class, wall-clock inventory, preflight, timeout, or concurrency decision.",
+  "minimumGuards": 767,
+  "maximumGuardDrift": 4,
+  "executionPolicyDigest": "722d0415fdb334b72b57ab7f24c82355ab43025e8f5f83b1aab78bd849f3702c"
+}

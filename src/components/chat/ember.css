@@ -1,0 +1,350 @@
+                                            
+  
+                                                                              
+                                                                            
+                                                                          
+                                                                         
+                                                                            
+                                                                             
+                                                                            
+                         
+  
+                                                                       
+                                                                           
+                                                                          
+                                                    
+   
+
+                                                                             
+                                                                   
+                                                                          
+                                                                        
+                                                              
+   
+:root {
+                                                                              
+                                                                          
+                                                                        
+  --ember-orb-grain: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='64'%20height='64'%3E%3Cfilter%20id='g'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20stitchTiles='stitch'%20seed='7'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%200.6%200'/%3E%3C/filter%3E%3Crect%20width='64'%20height='64'%20filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.ember-orb {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+  vertical-align: middle;
+                                                                      
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgb(var(--text-primary-rgb)) 0%,
+    var(--accent) 45%,
+    color-mix(in srgb, var(--accent) 55%, var(--bg-base)) 100%
+  );
+  box-shadow: 0 0 6px rgb(var(--accent-rgb) / 0.35);
+}
+
+                                                  
+.ember-orb::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background-image: var(--ember-orb-grain);
+  background-size: 32px 32px;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  animation: ember-orb-drift 2600ms linear infinite;
+  will-change: background-position;
+}
+
+@keyframes ember-orb-drift {
+  to {
+    background-position: 32px 32px;
+  }
+}
+
+                                                                                 
+.ember-orb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: conic-gradient(
+    from 0turn,
+    transparent 0turn,
+    var(--accent-hover) 0.1turn,
+    transparent 0.22turn
+  );
+                                                             
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  z-index: 1;
+}
+
+                                                                              
+                 
+.ember-orb[data-state='idle'] {
+  opacity: 0.6;
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgb(var(--text-secondary-rgb)) 0%,
+    rgb(var(--text-tertiary-rgb)) 45%,
+    color-mix(in srgb, rgb(var(--text-muted-rgb)) 60%, var(--bg-base)) 100%
+  );
+  box-shadow: none;
+}
+.ember-orb[data-state='idle']::after {
+  animation: none;
+}
+
+.ember-orb[data-state='listening']::after {
+  animation: none;
+}
+.ember-orb[data-state='listening'] {
+  animation: ember-orb-breath 2600ms ease-in-out infinite;
+}
+@keyframes ember-orb-breath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+                                                              
+
+.ember-orb[data-state='working']::after {
+  animation-duration: 900ms;
+}
+.ember-orb[data-state='working']::before {
+  opacity: 1;
+  animation: ember-orb-ring 900ms linear infinite;
+}
+
+.ember-orb[data-state='searching']::after {
+                                                                  
+  background-image: radial-gradient(rgb(var(--text-primary-rgb) / 0.85) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.4;
+  animation-duration: 1600ms;
+}
+.ember-orb[data-state='searching']::before {
+  opacity: 1;
+  background: repeating-conic-gradient(
+    var(--accent-hover) 0turn 0.04turn,
+    transparent 0.04turn 0.125turn
+  );
+  animation: ember-orb-ring 2200ms linear infinite;
+}
+
+@keyframes ember-orb-ring {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.ember-orb[data-state='blocked'] {
+                                                                           
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgb(var(--text-primary-rgb)) 0%,
+    var(--danger) 45%,
+    color-mix(in srgb, var(--danger) 55%, var(--bg-base)) 100%
+  );
+  box-shadow: 0 0 6px rgb(var(--danger-rgb) / 0.35);
+}
+.ember-orb[data-state='blocked']::after {
+  animation: none;
+}
+
+                                                                            
+                                                                          
+                                                                            
+                                                                             
+                                                                              
+   
+@property --ember-beam-angle {
+  syntax: '<angle>';
+  initial-value: 0turn;
+  inherits: false;
+}
+
+.ember-beam-host {
+  position: relative;
+}
+
+.ember-beam {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--ember-beam-angle),
+    transparent 0turn,
+    var(--accent-hover) 0.06turn,
+    transparent 0.14turn
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ember-beam-run 3200ms linear infinite;
+}
+
+@keyframes ember-beam-run {
+  to {
+    --ember-beam-angle: 1turn;
+  }
+}
+
+                                                                              
+                                                                         
+@supports not (background: conic-gradient(from var(--ember-beam-angle), transparent, transparent)) {
+  .ember-beam {
+    background: rgb(var(--accent-rgb) / 0.4);
+    animation: none;
+  }
+}
+
+                                                                              
+                                                                          
+                                                                           
+                                                                           
+                                                                         
+                         
+   
+.ember-turn {
+  position: relative;
+}
+
+.ember-turn-rail {
+  position: absolute;
+  left: -12px;
+  top: 3px;
+  bottom: 3px;
+  width: 1px;
+  border-radius: 1px;
+  background: var(--hairline);
+  pointer-events: none;
+}
+
+.ember-turn-rail::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(var(--text-muted-rgb));
+}
+
+.ember-turn[data-live='true'] > .ember-turn-rail {
+  background: rgb(var(--accent-rgb) / 0.55);
+}
+
+.ember-turn[data-live='true'] > .ember-turn-rail::before {
+  background: var(--accent);
+  box-shadow: 0 0 4px rgb(var(--accent-rgb) / 0.7);
+}
+
+                                                                             
+                                                                               
+                                                                           
+                                                      
+   
+.ember-tool-row {
+  position: relative;
+}
+
+.ember-tool-rail {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hairline);
+  transition: background-color 600ms cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+
+.ember-tool-row[data-rail='live'] > .ember-tool-rail {
+  background: var(--accent);
+}
+
+.ember-tool-row[data-rail='error'] > .ember-tool-rail {
+  background: var(--danger);
+}
+
+                                                                             
+                                                                            
+                                                                
+   
+.ember-digit {
+  display: inline-block;
+  animation: ember-digit-in 240ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+
+@keyframes ember-digit-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+                                                                             
+                                                                          
+                                                  
+   
+.ember-arc-pulse {
+  animation: ember-arc-pulse 1800ms ease-in-out 1;
+}
+
+@keyframes ember-arc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+                                                                              
+                                                                          
+                                  
+   
+@media (prefers-reduced-motion: reduce) {
+  .ember-orb,
+  .ember-orb::before,
+  .ember-orb::after,
+  .ember-beam,
+  .ember-digit,
+  .ember-arc-pulse {
+    animation: none !important;
+  }
+  .ember-beam {
+    background: rgb(var(--accent-rgb) / 0.4);
+  }
+  .ember-tool-rail {
+    transition: none;
+  }
+  .ember-arc-fill,
+  .ember-arc-node {
+    transition: none !important;
+  }
+}
